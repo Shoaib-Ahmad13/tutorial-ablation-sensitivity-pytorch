@@ -1,0 +1,202 @@
+{
+  "base_config": {
+    "skip": true,
+    "batch_norm": true,
+    "loss": "bce_dice",
+    "augment": true,
+    "colour": true,
+    "base_filters": 32,
+    "depth": 3,
+    "img_size": 128,
+    "lr": 0.001,
+    "epochs": 40,
+    "batch_size": 8,
+    "seed": 0
+  },
+  "ablation": [
+    {
+      "Variant": "Full model",
+      "Test IoU (%)": 74.94348086701008,
+      "Std": 1.7815868367214447,
+      "Test Dice (%)": 85.66549684485422,
+      "Precision (%)": 90.72530000299825,
+      "Recall (%)": 81.19591385216411,
+      "Parameters": 1948289,
+      "Train time (s)": 161.0034000093334,
+      "Change vs full (pp)": 0.0
+    },
+    {
+      "Variant": "- skip connections",
+      "Test IoU (%)": 69.94485764839679,
+      "Std": 3.5339349469647305,
+      "Test Dice (%)": 82.26433062960922,
+      "Precision (%)": 86.2628714250916,
+      "Recall (%)": 78.84214978164401,
+      "Parameters": 1754753,
+      "Train time (s)": 130.23697406400007,
+      "Change vs full (pp)": -4.9986232186132895
+    },
+    {
+      "Variant": "- BatchNorm",
+      "Test IoU (%)": 62.49821743710749,
+      "Std": 2.2780043235233887,
+      "Test Dice (%)": 76.89773607823908,
+      "Precision (%)": 91.37379541073064,
+      "Recall (%)": 66.5853341138009,
+      "Parameters": 1946881,
+      "Train time (s)": 160.1807225923335,
+      "Change vs full (pp)": -12.445263429902589
+    },
+    {
+      "Variant": "- Dice loss (BCE only)",
+      "Test IoU (%)": 76.35834567182692,
+      "Std": 2.782673299755249,
+      "Test Dice (%)": 86.56600035377329,
+      "Precision (%)": 93.35844999407384,
+      "Recall (%)": 80.7811178342079,
+      "Parameters": 1948289,
+      "Train time (s)": 175.8031726806665,
+      "Change vs full (pp)": 1.414864804816844
+    },
+    {
+      "Variant": "- data augmentation",
+      "Test IoU (%)": 72.66239330436257,
+      "Std": 3.530901025149208,
+      "Test Dice (%)": 84.11917667396006,
+      "Precision (%)": 87.07825357867726,
+      "Recall (%)": 81.53913722388474,
+      "Parameters": 1948289,
+      "Train time (s)": 171.83953055099997,
+      "Change vs full (pp)": -2.2810875626475138
+    },
+    {
+      "Variant": "- colour (grayscale input)",
+      "Test IoU (%)": 54.459907228004454,
+      "Std": 1.9958532259844792,
+      "Test Dice (%)": 70.49486653394102,
+      "Precision (%)": 76.88307889171149,
+      "Recall (%)": 65.48409135240345,
+      "Parameters": 1948289,
+      "Train time (s)": 162.74563265900005,
+      "Change vs full (pp)": -20.483573639005627
+    }
+  ],
+  "sensitivity": [
+    {
+      "Sweep": "Base filters",
+      "Value": 8,
+      "Test IoU (%)": 73.14092772701527,
+      "Test Dice (%)": 84.48716162862867,
+      "Parameters": 122465,
+      "Train time (s)": 32.286220356000285,
+      "Best epoch": 34
+    },
+    {
+      "Sweep": "Base filters",
+      "Value": 16,
+      "Test IoU (%)": 77.13641949988883,
+      "Test Dice (%)": 87.09267096813734,
+      "Parameters": 488001,
+      "Train time (s)": 62.53455973099972,
+      "Best epoch": 37
+    },
+    {
+      "Sweep": "Base filters",
+      "Value": 32,
+      "Test IoU (%)": 77.08342878051457,
+      "Test Dice (%)": 87.05888440420402,
+      "Parameters": 1948289,
+      "Train time (s)": 177.64661801399996,
+      "Best epoch": 39
+    },
+    {
+      "Sweep": "Base filters",
+      "Value": 64,
+      "Test IoU (%)": 79.10581088892266,
+      "Test Dice (%)": 88.3341645883084,
+      "Parameters": 7785729,
+      "Train time (s)": 631.7339001949999,
+      "Best epoch": 34
+    },
+    {
+      "Sweep": "Image size (px)",
+      "Value": 64,
+      "Test IoU (%)": 77.62847285132327,
+      "Test Dice (%)": 87.40543855972801,
+      "Parameters": 1948289,
+      "Train time (s)": 41.053052889000355,
+      "Best epoch": 40
+    },
+    {
+      "Sweep": "Image size (px)",
+      "Value": 96,
+      "Test IoU (%)": 74.64653726276342,
+      "Test Dice (%)": 85.48298572957609,
+      "Parameters": 1948289,
+      "Train time (s)": 83.22256759100037,
+      "Best epoch": 33
+    },
+    {
+      "Sweep": "Image size (px)",
+      "Value": 128,
+      "Test IoU (%)": 77.08342878051457,
+      "Test Dice (%)": 87.05888440420402,
+      "Parameters": 1948289,
+      "Train time (s)": 177.64661801399996,
+      "Best epoch": 39
+    },
+    {
+      "Sweep": "Image size (px)",
+      "Value": 160,
+      "Test IoU (%)": 73.69442198848371,
+      "Test Dice (%)": 84.85525458424888,
+      "Parameters": 1948289,
+      "Train time (s)": 235.30857253500017,
+      "Best epoch": 33
+    }
+  ],
+  "robustness": {
+    "threshold": {
+      "0.1": 77.35895846217252,
+      "0.2": 78.38477727078926,
+      "0.3": 78.09169875491138,
+      "0.4": 77.59684296435817,
+      "0.5": 77.08342878051457,
+      "0.6": 76.3543835296028,
+      "0.7": 75.15994956299836,
+      "0.8": 73.1205673755408,
+      "0.9": 68.02283740311844
+    },
+    "noise": {
+      "0.0": 77.08342878051457,
+      "0.05": 72.25123500318865,
+      "0.1": 56.19810633621657,
+      "0.2": 19.045762463964884,
+      "0.3": 12.332504994336439
+    },
+    "brightness": {
+      "0.5": 61.63934426200637,
+      "0.7": 73.7485073938011,
+      "0.85": 76.8877878700941,
+      "1.0": 77.08342878051457,
+      "1.15": 74.91074326482631,
+      "1.3": 69.9718837859889,
+      "1.5": 63.77904510503946
+    }
+  },
+  "channel_permutation_pp": {
+    "red": [
+      27.521001120670398,
+      2.622701230394009
+    ],
+    "green": [
+      65.25328021624054,
+      3.5865475125404522
+    ],
+    "blue": [
+      49.662845688493384,
+      4.803296576982028
+    ]
+  },
+  "seed0_test_iou": 77.08342878051457
+}
